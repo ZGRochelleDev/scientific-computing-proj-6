@@ -1,15 +1,17 @@
 ## ToDos ##
 # 1. Load the dataset into df - [complete]
 
-# 2. make properties df
+# 2. make properties df - [complete]
 #     Filter the elements: Lithium (Li), Lead (Pb), Nickel (Ni), Cobalt (Co), Iron (Fe)
 #     Extract properties: symbol, name, atomic_mass, density
 
-# 3. battery performance df
-#     Create a dictionary (like a table) to store our metrics: ranges for energy density, cycle life, nominal voltage, and appx. cost
+# 3. battery performance df - [complete]
+#     Create a dictionary (like a table) to store our metrics: ranges for energy density,
+#     cycle life, nominal voltage, and appx. cost
 
-# 4. We then want to merge these 2 datasets on the element symbol
+# 4. We then want to merge these 2 datasets on the element symbol - [complete]
 
+# 5. Create pretty visualizations of our merged data - [in progress]
 
 
 import json
@@ -39,7 +41,7 @@ if __name__ == "__main__":
 
     ## load in the 2 necessary datasets
     data_path = Path(__file__).parent / "data" / "periodic_table.json"
-    performance_path = Path(__file__).parent / "battery-performance.json"
+    performance_path = Path(__file__).parent / "data" / "battery-performance.json"
     resp_dict = load_json(data_path)
     performance_dict = load_json(performance_path)
 
@@ -66,12 +68,31 @@ if __name__ == "__main__":
     # 26     Co   Cobalt    58.933194    8.900                       1.88
     # 27     Ni   Nickel    58.693440    8.908                       1.91
     # 81     Pb     Lead   207.210000   11.340                       1.87
-    print(properties_filtered)
+    # print(properties_filtered)
 
 
     ## create the battery performance df
-    ## ranges for energy density, cycle life, nominal voltage, and appx. cost
+    # ranges for energy density, cycle life, nominal voltage, and appx. cost
     performance_df = pd.DataFrame.from_dict(performance_dict, orient="index")
     performance_df = performance_df.reset_index(names="symbol")
-    print(performance_df)
+    # print(performance_df)
+
+    # note: for diff col names, you can use (left_on='user_id', right_on='id')
+    merged_elements_df = pd.merge(properties_filtered, performance_df, on='symbol', how='inner')
+
+    ## ToDos
+    # 1. We need to filter columns to include/exclude dupes - [complete]
+    # 2. Round up the numbers with large decimal places - [complete]
+    # 3. rename columns to something that makes sense, is more descriptive - [complete]
+
+    merged_filtered = merged_elements_df[["name_x", "symbol", "atomic_mass", "density", "energy_density_range", "cycle_life", "typical_voltage", "avg_cost"]].copy()
+
+    merged_filtered["atomic_mass"] = merged_filtered["atomic_mass"].round(2)
+    merged_filtered["density"] = merged_filtered["density"].round(2)
+
+    merged_filtered.columns = ["Battery Type", "Element", "Atomic Mass (u)", "Density (g/cm³)", "Energy Density (Wh/kg)", "Cycle Life", "Voltage", "Cost"]
+
+    print(merged_filtered)
+
+    ## Plotting visualization
 
