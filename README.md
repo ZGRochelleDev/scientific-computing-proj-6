@@ -30,12 +30,3 @@ chemical composition
 energy density
 weight
 lifespan
-
-
-import requests
-import pandas as pd
-
-url = "https://raw.githubusercontent.com/Bowserinator/Periodic-Table-JSON/master/PeriodicTableJSON.json"
-resp_dict = requests.get(url).json()
-df = pd.DataFrame(resp_dict["elements"])
-print(df[["symbol", "name", "atomic_mass", "density"]].head())
