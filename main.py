@@ -1,14 +1,14 @@
 ## ToDos ##
-# Load the dataset into df
+# 1. Load the dataset into df - [complete]
 
-# make properties df
+# 2. make properties df
 #     Filter the elements: Lithium (Li), Lead (Pb), Nickel (Ni), Cobalt (Co), Iron (Fe)
 #     Extract properties: symbol, name, atomic_mass, density
 
-# battery performance df
+# 3. battery performance df
 #     Create a dictionary (like a table) to store our metrics: ranges for energy density, cycle life, nominal voltage, and appx. cost
 
-# We then want to merge these 2 datasets on the element symbol
+# 4. We then want to merge these 2 datasets on the element symbol
 
 
 
@@ -29,10 +29,20 @@ def pull_data_from_source():
         json.dump(resp_dict, data_file, indent=2)
 
 
-def load_dataset() -> pd.DataFrame:
+def load_json(file_path: Path) -> dict:
+    with file_path.open("r", encoding="utf-8") as json_file:
+        return json.load(json_file)
+
+
+if __name__ == "__main__":
+    print("Starting...")
+
+    ## load in the 2 necessary datasets
     data_path = Path(__file__).parent / "data" / "periodic_table.json"
-    with data_path.open("r", encoding="utf-8") as data_file:
-        resp_dict = json.load(data_file)
+    performance_path = Path(__file__).parent / "battery-performance.json"
+    resp_dict = load_json(data_path)
+    performance_dict = load_json(performance_path)
+
 
     ## should look like this:
     #       symbol       name  atomic_mass  density
@@ -41,18 +51,27 @@ def load_dataset() -> pd.DataFrame:
     # 2     Li    Lithium     6.940000  0.53400
     # 3     Be  Beryllium     9.012183  1.85000
     # 4      B      Boron    10.810000  2.08000
+    properties_df = pd.DataFrame(resp_dict["elements"])
 
-    return pd.DataFrame(resp_dict["elements"])
+    ## filter the dataset
+    properties_filtered = properties_df[properties_df["name"].isin(["Lithium", "Lead", "Nickel", "Cobalt", "Iron"])]
+
+    ## extract the relevant columns
+    properties_filtered = properties_filtered[["symbol", "name", "atomic_mass", "density", "electronegativity_pauling"]]
+
+    ## should look like this:
+    #        symbol     name  atomic_mass  density  electronegativity_pauling
+    # 2      Li  Lithium     6.940000    0.534                       0.98
+    # 25     Fe     Iron    55.845200    7.874                       1.83
+    # 26     Co   Cobalt    58.933194    8.900                       1.88
+    # 27     Ni   Nickel    58.693440    8.908                       1.91
+    # 81     Pb     Lead   207.210000   11.340                       1.87
+    print(properties_filtered)
 
 
+    ## create the battery performance df
+    ## ranges for energy density, cycle life, nominal voltage, and appx. cost
+    performance_df = pd.DataFrame.from_dict(performance_dict, orient="index")
+    performance_df = performance_df.reset_index(names="symbol")
+    print(performance_df)
 
-
-if __name__ == "__main__":
-    print("Starting...")
-    # pull_data_from_source()
-
-
-
-    # Load the dataset into df
-    df = load_dataset()
-    print(df[["symbol", "name", "atomic_mass", "density"]].head())
