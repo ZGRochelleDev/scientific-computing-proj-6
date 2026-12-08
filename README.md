@@ -10,6 +10,15 @@ We'll use graphs and tables to demonstrate why different materials are used in d
 
 This relates to Lecture 07's discussion on how we can use Python to work with chemical elements and pandas.
 
+## detailed goals ##
+This script investigates how the physical properties of chemical elements
+influence real-world battery performance. It loads periodic table data and
+battery performance metrics from JSON, merges and formats them into a summary
+table using Pandas, and generates two Matplotlib visualizations: one comparing
+element density against energy density, and another illustrating cost,
+lifespan, and energy trade-offs across battery chemistries.
+
+
 ## Types to investigate ##
 lithium ion
 lead acid
