@@ -19,6 +19,9 @@ import pandas as pd
 import requests
 from pathlib import Path
 
+from filtering import filter_merged_data
+from visualizations import plot_element_properties
+
 
 def pull_data_from_source():
     url = "https://raw.githubusercontent.com/Bowserinator/Periodic-Table-JSON/master/PeriodicTableJSON.json"
@@ -80,19 +83,12 @@ if __name__ == "__main__":
     # note: for diff col names, you can use (left_on='user_id', right_on='id')
     merged_elements_df = pd.merge(properties_filtered, performance_df, on='symbol', how='inner')
 
-    ## ToDos
-    # 1. We need to filter columns to include/exclude dupes - [complete]
-    # 2. Round up the numbers with large decimal places - [complete]
-    # 3. rename columns to something that makes sense, is more descriptive - [complete]
+    ## Filter and format the merged DataFrame
+    merged_filtered = filter_merged_data(merged_elements_df)
 
-    merged_filtered = merged_elements_df[["name_x", "symbol", "atomic_mass", "density", "energy_density_range", "cycle_life", "typical_voltage", "avg_cost"]].copy()
+    print(merged_filtered.to_string(index=False))
 
-    merged_filtered["atomic_mass"] = merged_filtered["atomic_mass"].round(2)
-    merged_filtered["density"] = merged_filtered["density"].round(2)
+    ## Plotting visualizations
+    plot_element_properties(merged_filtered)
 
-    merged_filtered.columns = ["Battery Type", "Element", "Atomic Mass (u)", "Density (g/cm³)", "Energy Density (Wh/kg)", "Cycle Life", "Voltage", "Cost"]
-
-    print(merged_filtered)
-
-    ## Plotting visualization
-
+    print("\nComplete")
