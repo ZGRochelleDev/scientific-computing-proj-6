@@ -1,0 +1,37 @@
+{
+    "Li": {
+        "name": "Lithium",
+        "energy_density_range": "250-700 Wh/kg",
+        "cycle_life": "500-2,000 cycles",
+        "typical_voltage": "3.6-3.7 V",
+        "avg_cost": "~$120-180/kWh"
+    },
+    "Fe": {
+        "name": "Iron",
+        "energy_density_range": "90-160 Wh/kg",
+        "cycle_life": "2,000-5,000 cycles",
+        "typical_voltage": "3.2 V",
+        "avg_cost": "~$70-100/kWh"
+    },
+    "Co": {
+        "name": "Cobalt",
+        "energy_density_range": "150-260 Wh/kg",
+        "cycle_life": "500-1,500 cycles",
+        "typical_voltage": "3.7 V",
+        "avg_cost": "~$180-250/kWh"
+    },
+    "Ni": {
+        "name": "Nickel",
+        "energy_density_range": "200-300 Wh/kg",
+        "cycle_life": "1,000-2,500 cycles",
+        "typical_voltage": "3.6-3.7 V",
+        "avg_cost": "~$150-220/kWh"
+    },
+    "Pb": {
+        "name": "Lead",
+        "energy_density_range": "30-50 Wh/kg",
+        "cycle_life": "200-500 cycles",
+        "typical_voltage": "2.0 V",
+        "avg_cost": "~$100-150/kWh"
+    }
+}
