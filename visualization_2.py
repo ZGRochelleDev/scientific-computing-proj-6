@@ -32,7 +32,7 @@ def plot_battery_tradeoffs(merged_filtered):
         output/battery-tradeoffs-bubble.png
     """
     plot_df = merged_filtered[merged_filtered["Battery Type"] != "Lithium"].copy()
-    plot_df["avg_cost"] = plot_df["Cost (avg kWh)"].apply(range_midpoint)
+    plot_df["avg_cost"] = plot_df["Cost ($/kWh)"].apply(range_midpoint)
     plot_df["avg_cycles"] = plot_df["Cycle Life (cycles)"].apply(range_midpoint)
     plot_df["avg_energy"] = plot_df["Energy Density (Wh/kg)"].apply(range_midpoint)
 
@@ -40,13 +40,14 @@ def plot_battery_tradeoffs(merged_filtered):
         "Li-Ion (LFP)": "tab:orange",
         "Li-Ion (LCO)": "tab:orange",
         "Li-Ion (NMC/NCA)": "tab:orange",
-        "Lead-Acid": "tab:gray",
+        "Lead-Acid": "tab:gray"
     }
+
     offsets = {
-        "Li-Ion (LFP)": (18, 0),
-        "Li-Ion (LCO)": (-20, -28),
-        "Li-Ion (NMC/NCA)": (24, 0),
-        "Lead-Acid": (14, 0),
+        "Li-Ion (LFP)": (24, 0),
+        "Li-Ion (LCO)": (-20, -42),
+        "Li-Ion (NMC/NCA)": (30, 0),
+        "Lead-Acid": (14, 0)
     }
 
     fig, axis = plt.subplots(figsize=(12, 7))
@@ -65,7 +66,7 @@ def plot_battery_tradeoffs(merged_filtered):
             alpha=0.75,
             edgecolors="black",
             linewidth=1.2,
-            zorder=3,
+            zorder=3
         )
         axis.annotate(
             f"{symbol} ({b_type.replace('Li-Ion ', '').strip('()')})\n"
@@ -75,13 +76,13 @@ def plot_battery_tradeoffs(merged_filtered):
             textcoords="offset points",
             fontsize=11,
             fontweight="bold",
-            va="center",
+            va="center"
         )
 
     axis.set_title(
         "Battery Trade-offs: Cost vs. Cycle Life (Bubble Size = Energy Density)",
         fontsize=16,
-        pad=12,
+        pad=12
     )
     axis.set_xlabel("Average Cost ($/kWh)", fontsize=13)
     axis.set_ylabel("Average Cycle Life (cycles)", fontsize=13)
@@ -91,12 +92,12 @@ def plot_battery_tradeoffs(merged_filtered):
 
     color_handles = [
         Line2D([0], [0], marker="o", color="w", label="Li-ion cathodes", markerfacecolor="tab:orange", markersize=10, markeredgecolor="black"),
-        Line2D([0], [0], marker="o", color="w", label="Lead-acid", markerfacecolor="tab:gray", markersize=10, markeredgecolor="black"),
+        Line2D([0], [0], marker="o", color="w", label="Lead-acid", markerfacecolor="tab:gray", markersize=10, markeredgecolor="black")
     ]
     axis.legend(handles=color_handles, loc="upper right", fontsize=11, frameon=True)
 
     fig.tight_layout()
-    output_path = Path("output") / "battery-tradeoffs-bubble.png"
+    output_path = Path(__file__).parent / "output" / "battery-tradeoffs-bubble.png"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

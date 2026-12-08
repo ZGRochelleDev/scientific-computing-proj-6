@@ -11,7 +11,7 @@
 
 # 4. We then want to merge these 2 datasets on the element symbol - [complete]
 
-# 5. Create pretty visualizations of our merged data - [in progress]
+# 5. Create pretty visualizations of our merged data - [complete]
 
 
 import json
@@ -46,6 +46,10 @@ if __name__ == "__main__":
     ## load in the 2 necessary datasets
     data_path = Path(__file__).parent / "data" / "periodic_table.json"
     performance_path = Path(__file__).parent / "data" / "battery-performance.json"
+
+    if not data_path.exists():
+        pull_data_from_source()
+
     resp_dict = load_json(data_path)
     performance_dict = load_json(performance_path)
 
@@ -87,6 +91,7 @@ if __name__ == "__main__":
     ## Filter and format the merged DataFrame
     merged_filtered = filter_merged_data(merged_elements_df)
 
+    print("\nFiltered and formatted merged DataFrame:")
     print(merged_filtered.to_string(index=False))
 
     ## Plotting visualizations
