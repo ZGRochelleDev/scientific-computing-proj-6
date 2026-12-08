@@ -20,7 +20,8 @@ import requests
 from pathlib import Path
 
 from filtering import filter_merged_data
-from visualizations import plot_element_properties
+from visualization_1 import plot_element_properties
+from visualization_2 import plot_battery_tradeoffs
 
 
 def pull_data_from_source():
@@ -90,5 +91,6 @@ if __name__ == "__main__":
 
     ## Plotting visualizations
     plot_element_properties(merged_filtered)
+    plot_battery_tradeoffs(merged_filtered)
 
     print("\nComplete")

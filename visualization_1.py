@@ -1,3 +1,11 @@
+""" Element Density vs. Battery Energy Density:
+
+This chart illustrates how the physical density of a battery's core chemical element influences its gravimetric energy density, contrasting lightweight lithium with heavy lead.
+
+It also shows how swapping transition-metal cathodes (iron, cobalt, and nickel) allows engineers to tune lithium-ion energy storage even among elements with similar densities.
+"""
+
+
 from pathlib import Path
 import matplotlib.pyplot as plt
 
