@@ -20,16 +20,12 @@ def filter_merged_data(merged_elements_df):
             "energy_density_range",
             "cycle_life",
             "typical_voltage",
-            "avg_cost",
+            "avg_cost"
         ]
     ].copy()
 
     merged_filtered["Element"] = (
-        merged_filtered["symbol"]
-        + " "
-        + "("
-        + merged_filtered["name"]
-        + ")"
+        merged_filtered["symbol"] + " " + "(" + merged_filtered["name"] + ")"
     )
 
     merged_filtered = merged_filtered[
@@ -41,7 +37,7 @@ def filter_merged_data(merged_elements_df):
             "energy_density_range",
             "cycle_life",
             "typical_voltage",
-            "avg_cost",
+            "avg_cost"
         ]
     ]
 
@@ -56,9 +52,13 @@ def filter_merged_data(merged_elements_df):
         "Density (g/cm³)",
         "Energy Density (Wh/kg)",
         "Cycle Life (cycles)",
-        "Voltage",
-        "Cost (avg kWh)",
+        "Voltage (V)",
+        "Cost ($/kWh)"
     ]
+
+
+    # Note: the regex=False below tells pandas to treat "V" as a string rather than as a regex pattern.
+    # it doesn't rly matter here, but its still good to use
 
     ## remove the repeated text, its already in the column names
     merged_filtered["Energy Density (Wh/kg)"] = (
@@ -66,18 +66,18 @@ def filter_merged_data(merged_elements_df):
         .str.replace("Wh/kg", "", regex=False)
         .str.strip()
     )
-    merged_filtered["Voltage"] = (
-        merged_filtered["Voltage"]
+    merged_filtered["Voltage (V)"] = (
+        merged_filtered["Voltage (V)"]
         .str.replace("V", "", regex=False)
         .str.strip()
     )
-    merged_filtered["Cost (avg kWh)"] = (
-        merged_filtered["Cost (avg kWh)"]
+    merged_filtered["Cost ($/kWh)"] = (
+        merged_filtered["Cost ($/kWh)"]
         .str.replace("~", "", regex=False)
         .str.strip()
     )
-    merged_filtered["Cost (avg kWh)"] = (
-        merged_filtered["Cost (avg kWh)"]
+    merged_filtered["Cost ($/kWh)"] = (
+        merged_filtered["Cost ($/kWh)"]
         .str.replace("/kWh", "", regex=False)
         .str.strip()
     )
