@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# VS Code workspace
+/scientific-computing-proj-6.code-workspace
+/notes.txt
+/data/
