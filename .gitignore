@@ -225,5 +225,5 @@ __marimo__/
 # VS Code workspace
 /scientific-computing-proj-6.code-workspace
 /notes.txt
-/data/
+/data/battery-performance.json
 .vscode

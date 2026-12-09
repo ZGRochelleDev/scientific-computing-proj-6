@@ -29,7 +29,7 @@ def plot_element_properties(merged_filtered):
     plot_df["Energy Density Midpoint"] = (energy_low + energy_high) / 2
 
     plot_labels = {
-        "Li (Lithium)": "Li (Li-Ion)",
+        "Li (Lithium)": "Li (Li-Ion, Overall)",
         "Fe (Iron)": "Fe (LFP)",
         "Co (Cobalt)": "Co (LCO)",
         "Ni (Nickel)": "Ni (NMC/NCA)",
